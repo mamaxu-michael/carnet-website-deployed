@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Carnet | Green AI Compute Infrastructure</title>
+	<style>
+		:root {
+			--graphite: #0d1117;
+			--graphite-2: #151c23;
+			--ink: #111923;
+			--muted: #64717c;
+			--line: #dfe7e4;
+			--paper: #fbfcfa;
+			--soft: #f0f5f2;
+			--emerald: #059669;
+			--emerald-dark: #046947;
+			--teal: #14b8a6;
+			--mint: #a7f3d0;
+			--gold: #d4af37;
+			--white: #ffffff;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			margin: 0;
+			background: var(--paper);
+			color: var(--ink);
+			font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: 0;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		.site {
+			min-height: 100vh;
+			overflow: hidden;
+			background:
+				linear-gradient(90deg, rgba(13, 17, 23, 0.042) 1px, transparent 1px),
+				linear-gradient(180deg, rgba(13, 17, 23, 0.032) 1px, transparent 1px),
+				linear-gradient(180deg, #fbfcfa 0%, #f4f8f5 760px, #ffffff 760px);
+			background-size: 96px 96px, 96px 96px, 100% 100%;
+		}
+
+		.container {
+			width: min(100% - 64px, 1328px);
+			margin: 0 auto;
+		}
+
+		header {
+			position: sticky;
+			top: 0;
+			z-index: 20;
+			background: rgba(251, 252, 250, 0.84);
+			border-bottom: 1px solid rgba(13, 17, 23, 0.06);
+			backdrop-filter: blur(18px);
+		}
+
+		.navbar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			height: 92px;
+		}
+
+		.logo {
+			display: block;
+			width: 226px;
+			height: auto;
+			object-fit: contain;
+		}
+
+		.nav-links {
+			display: flex;
+			align-items: center;
+			gap: 31px;
+			color: #303b44;
+			font-size: 14px;
+			font-weight: 600;
+		}
+
+		.nav-links a {
+			opacity: 0.82;
+		}
+
+		.nav-links a:hover {
+			opacity: 1;
+		}
+
+		.demo {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			height: 44px;
+			padding: 0 19px;
+			border-radius: 999px;
+			background: var(--graphite);
+			color: #fff;
+			font-weight: 600;
+			box-shadow: 0 14px 30px rgba(13, 17, 23, 0.14);
+		}
+
+		.hero {
+			position: relative;
+			padding: 116px 0 86px;
+		}
+
+		.hero::after {
+			content: "";
+			position: absolute;
+			top: -120px;
+			right: -120px;
+			width: 680px;
+			height: 680px;
+			background: radial-gradient(circle, rgba(5, 150, 105, 0.16), transparent 66%);
+			pointer-events: none;
+		}
+
+		.hero-grid {
+			position: relative;
+			z-index: 1;
+			display: grid;
+			grid-template-columns: minmax(0, 0.92fr) minmax(520px, 1.08fr);
+			gap: 62px;
+			align-items: center;
+		}
+
+		.eyebrow {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			min-height: 35px;
+			padding: 0 14px;
+			border: 1px solid rgba(5, 150, 105, 0.22);
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.68);
+			color: var(--emerald-dark);
+			font-size: 13px;
+			font-weight: 700;
+			letter-spacing: 0.11em;
+			text-transform: uppercase;
+		}
+
+		.eyebrow i {
+			width: 9px;
+			height: 9px;
+			flex: 0 0 auto;
+			border-radius: 999px;
+			background: var(--emerald);
+			box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.12);
+		}
+
+		h1 {
+			max-width: 690px;
+			margin: 28px 0 0;
+			color: #0d1117;
+			font-size: clamp(48px, 5vw, 68px);
+			line-height: 1.04;
+			font-weight: 560;
+			letter-spacing: -0.048em;
+		}
+
+		.lead {
+			max-width: 620px;
+			margin: 26px 0 0;
+			color: #34424d;
+			font-size: 20px;
+			line-height: 1.58;
+			font-weight: 400;
+		}
+
+		.actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 14px;
+			margin-top: 36px;
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 48px;
+			padding: 0 21px;
+			border-radius: 999px;
+			font-size: 15px;
+			font-weight: 600;
+			cursor: default;
+		}
+
+		.btn.primary {
+			color: #fff;
+			background: var(--emerald);
+			box-shadow: 0 17px 36px rgba(5, 150, 105, 0.22);
+		}
+
+		.btn.secondary {
+			color: var(--ink);
+			background: rgba(255, 255, 255, 0.64);
+			border: 1px solid rgba(13, 17, 23, 0.14);
+		}
+
+		.proof-row {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 18px;
+			max-width: 626px;
+			margin-top: 48px;
+		}
+
+		.proof {
+			padding-top: 15px;
+			border-top: 1px solid rgba(13, 17, 23, 0.14);
+		}
+
+		.proof b {
+			display: block;
+			font-size: 27px;
+			line-height: 1;
+			font-weight: 620;
+			letter-spacing: -0.035em;
+		}
+
+		.proof span {
+			display: block;
+			margin-top: 9px;
+			color: #687580;
+			font-size: 11px;
+			line-height: 1.35;
+			font-weight: 700;
+			letter-spacing: 0.09em;
+			text-transform: uppercase;
+		}
+
+		.console {
+			border: 1px solid rgba(13, 17, 23, 0.12);
+			border-radius: 24px;
+			background: rgba(255, 255, 255, 0.82);
+			box-shadow:
+				0 45px 95px rgba(13, 17, 23, 0.16),
+				inset 0 1px 0 rgba(255, 255, 255, 0.9);
+			backdrop-filter: blur(16px);
+			overflow: hidden;
+		}
+
+		.console-top {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 18px 20px;
+			border-bottom: 1px solid rgba(13, 17, 23, 0.08);
+		}
+
+		.dots {
+			display: flex;
+			gap: 7px;
+		}
+
+		.dots i {
+			width: 10px;
+			height: 10px;
+			border-radius: 999px;
+			background: #cdd8d5;
+		}
+
+		.console-title {
+			color: #23303a;
+			font-size: 12px;
+			font-weight: 700;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+		}
+
+		.verified {
+			padding: 7px 11px;
+			border-radius: 999px;
+			background: rgba(5, 150, 105, 0.1);
+			color: #08724f;
+			font-size: 12px;
+			font-weight: 700;
+		}
+
+		.console-body {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 236px;
+			gap: 18px;
+			padding: 22px;
+		}
+
+		.visual {
+			min-height: 344px;
+			position: relative;
+			overflow: hidden;
+			border-radius: 17px;
+			background:
+				radial-gradient(circle at 78% 18%, rgba(20, 184, 166, 0.28), transparent 22%),
+				linear-gradient(132deg, #111820, #16282c);
+			color: #fff;
+		}
+
+		.visual::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background:
+				linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+				linear-gradient(180deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+			background-size: 43px 43px;
+		}
+
+		.orbit {
+			position: absolute;
+			border: 1px solid rgba(167, 243, 208, 0.32);
+			border-radius: 50%;
+			transform: rotate(-10deg);
+		}
+
+		.orbit.one {
+			width: 440px;
+			height: 182px;
+			left: 46px;
+			top: 96px;
+		}
+
+		.orbit.two {
+			width: 360px;
+			height: 118px;
+			left: 116px;
+			top: 130px;
+			border-color: rgba(20, 184, 166, 0.45);
+			transform: rotate(15deg);
+		}
+
+		.pin {
+			position: absolute;
+			width: 13px;
+			height: 13px;
+			border-radius: 999px;
+			background: #a7f3d0;
+			box-shadow: 0 0 0 7px rgba(167, 243, 208, 0.13);
+		}
+
+		.p1 { left: 124px; top: 140px; }
+		.p2 { left: 317px; top: 98px; background: var(--teal); }
+		.p3 { left: 468px; top: 214px; background: var(--emerald); }
+		.p4 { left: 225px; top: 268px; background: var(--gold); box-shadow: 0 0 0 7px rgba(212, 175, 55, 0.15); }
+
+		.visual-content {
+			position: relative;
+			z-index: 1;
+			padding: 22px;
+		}
+
+		.kicker {
+			color: rgba(255, 255, 255, 0.56);
+			font-size: 12px;
+			font-weight: 700;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+		}
+
+		.visual h2 {
+			max-width: 360px;
+			margin: 108px 0 0;
+			font-size: 28px;
+			line-height: 1.09;
+			font-weight: 560;
+			letter-spacing: -0.035em;
+		}
+
+		.tags {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			margin-top: 24px;
+		}
+
+		.tag {
+			padding: 8px 10px;
+			border: 1px solid rgba(255, 255, 255, 0.13);
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.065);
+			color: rgba(255, 255, 255, 0.74);
+			font-size: 12px;
+			font-weight: 600;
+		}
+
+		.side {
+			display: grid;
+			gap: 14px;
+		}
+
+		.card {
+			border: 1px solid rgba(13, 17, 23, 0.08);
+			border-radius: 17px;
+			background: rgba(255, 255, 255, 0.76);
+		}
+
+		.rating {
+			padding: 19px;
+		}
+
+		.label {
+			color: #5f6c76;
+			font-size: 11px;
+			font-weight: 700;
+			letter-spacing: 0.09em;
+			text-transform: uppercase;
+		}
+
+		.grade {
+			display: flex;
+			align-items: end;
+			justify-content: space-between;
+			margin: 12px 0 15px;
+		}
+
+		.grade strong {
+			color: var(--emerald);
+			font-size: 71px;
+			line-height: 0.9;
+			font-weight: 600;
+			letter-spacing: -0.08em;
+		}
+
+		.grade span {
+			color: #08724f;
+			font-size: 13px;
+			font-weight: 700;
+		}
+
+		.bar-row {
+			display: grid;
+			grid-template-columns: 70px 1fr 28px;
+			align-items: center;
+			gap: 10px;
+			margin-top: 10px;
+			color: #45515a;
+			font-size: 11px;
+			font-weight: 700;
+		}
+
+		.bar {
+			height: 8px;
+			border-radius: 999px;
+			background: #e3ebe7;
+			overflow: hidden;
+		}
+
+		.bar i {
+			display: block;
+			height: 100%;
+			background: linear-gradient(90deg, var(--emerald), var(--teal));
+			border-radius: inherit;
+		}
+
+		.evidence {
+			padding: 17px;
+		}
+
+		.evidence h3 {
+			margin: 0 0 12px;
+			font-size: 16px;
+			line-height: 1.2;
+			font-weight: 620;
+			letter-spacing: -0.02em;
+		}
+
+		.check {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			padding: 9px 0;
+			border-top: 1px solid rgba(13, 17, 23, 0.07);
+			color: #3a4650;
+			font-size: 12px;
+			font-weight: 650;
+		}
+
+		.check::before {
+			content: "";
+			width: 8px;
+			height: 8px;
+			flex: 0 0 auto;
+			border-radius: 999px;
+			background: var(--emerald);
+		}
+
+		.record-row {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 14px;
+			padding: 0 22px 22px;
+		}
+
+		.record {
+			padding: 15px;
+			border: 1px solid rgba(13, 17, 23, 0.08);
+			border-radius: 15px;
+			background: rgba(255, 255, 255, 0.76);
+		}
+
+		.record span {
+			display: block;
+			color: #5f6c76;
+			font-size: 11px;
+			font-weight: 700;
+			letter-spacing: 0.09em;
+			text-transform: uppercase;
+		}
+
+		.record b {
+			display: block;
+			margin-top: 9px;
+			font-size: 20px;
+			line-height: 1.1;
+			font-weight: 620;
+			letter-spacing: -0.035em;
+		}
+
+		.dark-band {
+			background: var(--graphite);
+			color: #fff;
+			padding: 90px 0 88px;
+		}
+
+		.band-head,
+		.section-head {
+			display: flex;
+			align-items: end;
+			justify-content: space-between;
+			gap: 48px;
+			margin-bottom: 34px;
+		}
+
+		.band-head h2,
+		.section-head h2 {
+			max-width: 680px;
+			margin: 0;
+			font-size: clamp(34px, 4vw, 48px);
+			line-height: 1.08;
+			font-weight: 560;
+			letter-spacing: -0.04em;
+		}
+
+		.band-head p,
+		.section-head p {
+			max-width: 420px;
+			margin: 0;
+			color: rgba(255, 255, 255, 0.62);
+			font-size: 16px;
+			line-height: 1.55;
+		}
+
+		.section-head p {
+			color: #5e6a73;
+		}
+
+		.steps {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 14px;
+		}
+
+		.step {
+			min-height: 178px;
+			padding: 22px;
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			border-radius: 17px;
+			background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.034));
+		}
+
+		.step-num {
+			color: var(--mint);
+			font-size: 12px;
+			font-weight: 700;
+			letter-spacing: 0.12em;
+		}
+
+		.step h3 {
+			margin: 38px 0 9px;
+			font-size: 24px;
+			line-height: 1.1;
+			font-weight: 560;
+			letter-spacing: -0.03em;
+		}
+
+		.step div:last-child {
+			color: rgba(255, 255, 255, 0.58);
+			font-size: 14px;
+			line-height: 1.45;
+		}
+
+		section {
+			padding: 92px 0;
+		}
+
+		.problem-grid,
+		.use-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 18px;
+		}
+
+		.problem-card,
+		.use-card,
+		.method-card {
+			border: 1px solid var(--line);
+			border-radius: 22px;
+			background: rgba(255, 255, 255, 0.78);
+			box-shadow: 0 18px 50px rgba(13, 17, 23, 0.045);
+		}
+
+		.problem-card,
+		.use-card {
+			padding: 28px;
+			min-height: 248px;
+		}
+
+		.card-index {
+			color: var(--emerald-dark);
+			font-size: 12px;
+			font-weight: 700;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+		}
+
+		.problem-card h3,
+		.use-card h3,
+		.method-card h3 {
+			margin: 42px 0 12px;
+			font-size: 25px;
+			line-height: 1.16;
+			font-weight: 560;
+			letter-spacing: -0.035em;
+		}
+
+		.problem-card p,
+		.use-card p,
+		.method-card p {
+			margin: 0;
+			color: #5d6b75;
+			font-size: 15px;
+			line-height: 1.58;
+		}
+
+		.platform-section {
+			background: linear-gradient(180deg, #ffffff, #f4f8f5);
+		}
+
+		.platform-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+			gap: 22px;
+			align-items: stretch;
+		}
+
+		.platform-copy {
+			padding: 34px;
+			border-radius: 24px;
+			background: var(--graphite);
+			color: #fff;
+		}
+
+		.platform-copy h2 {
+			margin: 0;
+			font-size: 44px;
+			line-height: 1.08;
+			font-weight: 560;
+			letter-spacing: -0.04em;
+		}
+
+		.platform-copy p {
+			margin: 24px 0 0;
+			color: rgba(255, 255, 255, 0.64);
+			font-size: 16px;
+			line-height: 1.58;
+		}
+
+		.platform-list {
+			display: grid;
+			gap: 12px;
+			margin-top: 36px;
+		}
+
+		.platform-item {
+			display: grid;
+			grid-template-columns: 34px 1fr;
+			gap: 14px;
+			align-items: start;
+			padding-top: 16px;
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+		}
+
+		.platform-item span {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 28px;
+			height: 28px;
+			border-radius: 999px;
+			background: rgba(167, 243, 208, 0.12);
+			color: var(--mint);
+			font-size: 12px;
+			font-weight: 700;
+		}
+
+		.platform-item b {
+			display: block;
+			font-size: 17px;
+			font-weight: 600;
+		}
+
+		.platform-item small {
+			display: block;
+			margin-top: 5px;
+			color: rgba(255, 255, 255, 0.56);
+			font-size: 13px;
+			line-height: 1.45;
+		}
+
+		.system-card {
+			position: relative;
+			min-height: 566px;
+			padding: 30px;
+			border: 1px solid var(--line);
+			border-radius: 24px;
+			background:
+				radial-gradient(circle at 74% 20%, rgba(20, 184, 166, 0.2), transparent 24%),
+				linear-gradient(135deg, #ffffff, #edf4f0);
+			overflow: hidden;
+		}
+
+		.system-card::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background:
+				linear-gradient(90deg, rgba(13, 17, 23, 0.04) 1px, transparent 1px),
+				linear-gradient(180deg, rgba(13, 17, 23, 0.04) 1px, transparent 1px);
+			background-size: 52px 52px;
+		}
+
+		.pipeline {
+			position: relative;
+			z-index: 1;
+			display: grid;
+			grid-template-columns: repeat(5, 1fr);
+			gap: 10px;
+			margin-top: 172px;
+		}
+
+		.pipe-step {
+			min-height: 172px;
+			padding: 18px;
+			border: 1px solid rgba(13, 17, 23, 0.1);
+			border-radius: 16px;
+			background: rgba(255, 255, 255, 0.74);
+			box-shadow: 0 18px 45px rgba(13, 17, 23, 0.06);
+		}
+
+		.pipe-step span {
+			color: var(--emerald-dark);
+			font-size: 12px;
+			font-weight: 700;
+			letter-spacing: 0.1em;
+		}
+
+		.pipe-step b {
+			display: block;
+			margin-top: 38px;
+			font-size: 18px;
+			font-weight: 620;
+			letter-spacing: -0.025em;
+		}
+
+		.pipe-step small {
+			display: block;
+			margin-top: 8px;
+			color: #65737e;
+			font-size: 12px;
+			line-height: 1.4;
+		}
+
+		.system-title {
+			position: relative;
+			z-index: 1;
+			max-width: 620px;
+		}
+
+		.system-title .label {
+			color: var(--emerald-dark);
+		}
+
+		.system-title h3 {
+			margin: 18px 0 0;
+			font-size: 32px;
+			line-height: 1.12;
+			font-weight: 560;
+			letter-spacing: -0.04em;
+		}
+
+		.method-section {
+			background: #fff;
+		}
+
+		.method-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 18px;
+		}
+
+		.method-card {
+			padding: 30px;
+			min-height: 270px;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.method-card::after {
+			content: "";
+			position: absolute;
+			right: 24px;
+			top: 24px;
+			width: 46px;
+			height: 46px;
+			border: 1px solid rgba(5, 150, 105, 0.25);
+			border-radius: 14px;
+			background:
+				linear-gradient(90deg, transparent 46%, var(--emerald) 46% 56%, transparent 56%),
+				rgba(5, 150, 105, 0.06);
+		}
+
+		.registry-section {
+			background: var(--graphite);
+			color: #fff;
+		}
+
+		.registry-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+			gap: 42px;
+			align-items: center;
+		}
+
+		.registry-section h2 {
+			margin: 0;
+			font-size: clamp(36px, 4vw, 52px);
+			line-height: 1.06;
+			font-weight: 560;
+			letter-spacing: -0.04em;
+		}
+
+		.registry-section p {
+			margin: 24px 0 0;
+			color: rgba(255, 255, 255, 0.64);
+			font-size: 16px;
+			line-height: 1.6;
+		}
+
+		.registry-panel {
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			border-radius: 24px;
+			background:
+				radial-gradient(circle at 82% 16%, rgba(20, 184, 166, 0.22), transparent 28%),
+				linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.035));
+			padding: 26px;
+		}
+
+		.registry-row {
+			display: grid;
+			grid-template-columns: 150px 1fr 110px;
+			gap: 16px;
+			align-items: center;
+			padding: 18px 0;
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+			color: rgba(255, 255, 255, 0.78);
+			font-size: 14px;
+		}
+
+		.registry-row:first-child {
+			border-top: 0;
+		}
+
+		.registry-row b {
+			color: #fff;
+			font-weight: 600;
+		}
+
+		.registry-row span:last-child {
+			justify-self: end;
+			padding: 6px 10px;
+			border-radius: 999px;
+			background: rgba(167, 243, 208, 0.12);
+			color: var(--mint);
+			font-size: 12px;
+			font-weight: 700;
+		}
+
+		.company-section {
+			background: linear-gradient(180deg, #f5f8f5, #ffffff);
+		}
+
+		.company-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: 20px;
+		}
+
+		.company-card {
+			padding: 34px;
+			border: 1px solid var(--line);
+			border-radius: 24px;
+			background: rgba(255, 255, 255, 0.78);
+		}
+
+		.company-card h3 {
+			margin: 0;
+			font-size: 30px;
+			line-height: 1.15;
+			font-weight: 560;
+			letter-spacing: -0.035em;
+		}
+
+		.company-card p {
+			margin: 18px 0 0;
+			color: #5d6b75;
+			font-size: 16px;
+			line-height: 1.6;
+		}
+
+		.cta {
+			padding: 86px 0 92px;
+			background: #fff;
+		}
+
+		.cta-card {
+			display: grid;
+			grid-template-columns: minmax(0, 0.88fr) minmax(420px, 1.12fr);
+			align-items: start;
+			gap: 42px;
+			padding: 42px;
+			border-radius: 28px;
+			background:
+				radial-gradient(circle at 80% 20%, rgba(20, 184, 166, 0.2), transparent 30%),
+				var(--graphite);
+			color: #fff;
+		}
+
+		.cta-card h2 {
+			max-width: 740px;
+			margin: 0;
+			font-size: 42px;
+			line-height: 1.08;
+			font-weight: 560;
+			letter-spacing: -0.04em;
+		}
+
+		.cta-card p {
+			max-width: 520px;
+			margin: 16px 0 0;
+			color: rgba(255, 255, 255, 0.64);
+			font-size: 16px;
+			line-height: 1.58;
+		}
+
+		.cta-card .btn.secondary {
+			background: #fff;
+			border: 0;
+			color: var(--graphite);
+		}
+
+		.demo-form {
+			padding: 24px;
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			border-radius: 22px;
+			background: rgba(255, 255, 255, 0.08);
+			box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+		}
+
+		.form-grid {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 14px;
+		}
+
+		.field {
+			display: grid;
+			gap: 7px;
+		}
+
+		.field.full {
+			grid-column: 1 / -1;
+		}
+
+		.field label {
+			color: rgba(255, 255, 255, 0.78);
+			font-size: 12px;
+			font-weight: 700;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+		}
+
+		.field input,
+		.field select,
+		.field textarea {
+			width: 100%;
+			border: 1px solid rgba(255, 255, 255, 0.14);
+			border-radius: 13px;
+			background: rgba(255, 255, 255, 0.09);
+			color: #fff;
+			font: inherit;
+			font-size: 15px;
+			line-height: 1.35;
+			outline: 0;
+		}
+
+		.field input,
+		.field select {
+			height: 46px;
+			padding: 0 13px;
+		}
+
+		.field textarea {
+			min-height: 112px;
+			resize: vertical;
+			padding: 12px 13px;
+		}
+
+		.field input::placeholder,
+		.field textarea::placeholder {
+			color: rgba(255, 255, 255, 0.38);
+		}
+
+		.field select {
+			appearance: none;
+			background-image:
+				linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.72) 50%),
+				linear-gradient(135deg, rgba(255, 255, 255, 0.72) 50%, transparent 50%);
+			background-position:
+				calc(100% - 18px) 20px,
+				calc(100% - 12px) 20px;
+			background-size: 6px 6px, 6px 6px;
+			background-repeat: no-repeat;
+		}
+
+		.field select option {
+			color: var(--graphite);
+		}
+
+		.form-actions {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 18px;
+			margin-top: 18px;
+		}
+
+		.submit-btn {
+			border: 0;
+			flex: 0 0 auto;
+			min-height: 48px;
+			min-width: 210px;
+			padding: 0 24px;
+			border-radius: 999px;
+			background: #fff;
+			color: var(--graphite);
+			font: inherit;
+			font-size: 15px;
+			font-weight: 700;
+			cursor: pointer;
+		}
+
+		.form-note {
+			margin: 0;
+			color: rgba(255, 255, 255, 0.54);
+			font-size: 13px;
+			line-height: 1.42;
+		}
+
+		.form-status {
+			margin-top: 14px;
+			color: var(--mint);
+			font-size: 13px;
+			line-height: 1.42;
+			min-height: 18px;
+		}
+
+		footer {
+			padding: 36px 0;
+			border-top: 1px solid var(--line);
+			background: #fff;
+		}
+
+		.footer-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+			color: #69757f;
+			font-size: 13px;
+		}
+
+		.footer-row img {
+			width: 154px;
+		}
+
+		@media (max-width: 1000px) {
+			.container {
+				width: min(100% - 32px, 760px);
+			}
+
+			.navbar {
+				height: auto;
+				padding: 20px 0;
+				align-items: flex-start;
+				gap: 18px;
+			}
+
+			.logo {
+				width: 176px;
+			}
+
+			.nav-links {
+				gap: 14px;
+				flex-wrap: wrap;
+				justify-content: flex-end;
+			}
+
+			.hero {
+				padding: 66px 0 54px;
+			}
+
+			.hero-grid,
+			.platform-grid,
+			.registry-grid,
+			.company-grid {
+				grid-template-columns: 1fr;
+			}
+
+			h1 {
+				font-size: 48px;
+			}
+
+			.lead,
+			.proof-row {
+				max-width: none;
+			}
+
+			.console-body,
+			.method-grid,
+			.problem-grid,
+			.use-grid,
+			.steps {
+				grid-template-columns: 1fr;
+			}
+
+			.record-row,
+			.pipeline {
+				grid-template-columns: repeat(2, 1fr);
+			}
+
+			.band-head,
+			.section-head,
+			.cta-card,
+			.footer-row {
+				align-items: flex-start;
+				flex-direction: column;
+			}
+
+			.cta-card {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		@media (max-width: 640px) {
+			.navbar {
+				flex-direction: row;
+				align-items: center;
+			}
+
+			.logo {
+				width: 170px;
+			}
+
+			.nav-links {
+				flex: 0 0 auto;
+			}
+
+			.nav-links a {
+				display: none;
+			}
+
+			.nav-links .demo {
+				display: inline-flex;
+				height: 40px;
+				padding: 0 14px;
+				font-size: 13px;
+			}
+
+			.hero-grid {
+				gap: 42px;
+			}
+
+			h1 {
+				font-size: 40px;
+			}
+
+			.lead {
+				font-size: 18px;
+			}
+
+			.proof-row,
+			.record-row,
+			.pipeline {
+				grid-template-columns: 1fr;
+			}
+
+			.console-title {
+				display: none;
+			}
+
+			.visual h2 {
+				font-size: 24px;
+			}
+
+			.cta-card h2 {
+				font-size: 34px;
+			}
+
+			.form-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.form-actions {
+				align-items: flex-start;
+				flex-direction: column;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="site">
+		<header>
+			<div class="container navbar">
+				<a href="#top" aria-label="Carnet home">
+					<img class="logo" src="assets/carnet-logo-from-board.png" alt="Carnet" />
+				</a>
+				<nav class="nav-links" aria-label="Primary navigation">
+					<a href="#platform">Platform</a>
+					<a href="#methodology">Methodology</a>
+					<a href="#use-cases">Use Cases</a>
+					<a href="#registry">Registry</a>
+					<a class="demo" href="#contact">Request demo</a>
+				</nav>
+			</div>
+		</header>
+
+		<main id="top">
+			<section class="hero">
+				<div class="container hero-grid">
+					<div>
+						<div class="eyebrow"><i></i> Green AI compute infrastructure</div>
+						<h1>Green AI compute, verified at the workload level.</h1>
+						<p class="lead">
+							Carnet measures, rates, and verifies the electricity and carbon profile of AI workloads,
+							connecting power data, clean energy claims, and hardware carbon into one trusted record.
+						</p>
+						<div class="actions">
+							<a class="btn primary" href="#contact">Request a demo</a>
+							<a class="btn secondary" href="#methodology">Explore methodology</a>
+						</div>
+						<div class="proof-row">
+							<div class="proof">
+								<b>190+</b>
+								<span>Grid carbon regions</span>
+							</div>
+							<div class="proof">
+								<b>150+</b>
+								<span>Cloud regions mapped</span>
+							</div>
+							<div class="proof">
+								<b>L4</b>
+								<span>Chip-level carbon depth</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="console" aria-label="Carnet compute attribute record preview">
+						<div class="console-top">
+							<div class="dots"><i></i><i></i><i></i></div>
+							<div class="console-title">Compute attribute record</div>
+							<div class="verified">Verified</div>
+						</div>
+						<div class="console-body">
+							<div class="visual">
+								<div class="orbit one"></div>
+								<div class="orbit two"></div>
+								<div class="pin p1"></div>
+								<div class="pin p2"></div>
+								<div class="pin p3"></div>
+								<div class="pin p4"></div>
+								<div class="visual-content">
+									<div class="kicker">Workload CN-9284 · Asia compute zone</div>
+									<h2>Attribution across power, carbon, clean energy, and hardware.</h2>
+									<div class="tags">
+										<div class="tag">Grid signal</div>
+										<div class="tag">Renewable match</div>
+										<div class="tag">Hardware LCA</div>
+									</div>
+								</div>
+							</div>
+							<div class="side">
+								<div class="card rating">
+									<div class="label">Green compute rating</div>
+									<div class="grade"><strong>A</strong><span>82.4%</span></div>
+									<div class="bar-row"><span>Green</span><div class="bar"><i style="width: 82%"></i></div><b>82</b></div>
+									<div class="bar-row"><span>Grid CI</span><div class="bar"><i style="width: 38%"></i></div><b>38</b></div>
+									<div class="bar-row"><span>Embodied</span><div class="bar"><i style="width: 64%"></i></div><b>64</b></div>
+								</div>
+								<div class="card evidence">
+									<h3>Evidence room</h3>
+									<div class="check">Meter data matched</div>
+									<div class="check">EAC portfolio linked</div>
+									<div class="check">Verifier review ready</div>
+								</div>
+							</div>
+						</div>
+						<div class="record-row">
+							<div class="record"><span>Workload</span><b>API / token</b></div>
+							<div class="record"><span>Power</span><b>Hourly</b></div>
+							<div class="record"><span>Carbon</span><b>kgCO2e</b></div>
+							<div class="record"><span>Record</span><b>Registered</b></div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="dark-band">
+				<div class="container">
+					<div class="band-head">
+						<h2>From compute activity to verified green compute records.</h2>
+						<p>
+							Carnet connects AI infrastructure data, grid signals, renewable matching, hardware carbon,
+							and third-party evidence workflows into one auditable record.
+						</p>
+					</div>
+					<div class="steps">
+						<div class="step">
+							<div class="step-num">01</div>
+							<h3>Measure</h3>
+							<div>Attribute power, carbon, and green coverage to workloads, products, and customers.</div>
+						</div>
+						<div class="step">
+							<div class="step-num">02</div>
+							<h3>Rate</h3>
+							<div>Translate complex energy data into trusted green compute ratings and thresholds.</div>
+						</div>
+						<div class="step">
+							<div class="step-num">03</div>
+							<h3>Optimize</h3>
+							<div>Model EAC, PPA, and carbon credit portfolios against cost and credibility.</div>
+						</div>
+						<div class="step">
+							<div class="step-num">04</div>
+							<h3>Register</h3>
+							<div>Create evidence-backed records with anti-double-counting and verifier controls.</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<div class="container">
+					<div class="section-head">
+						<h2>AI compute needs a finer carbon standard.</h2>
+						<p>
+							Facility-level totals are no longer enough. Buyers, operators, and public authorities need
+							a way to understand which workloads are clean, verifiable, and attributable.
+						</p>
+					</div>
+					<div class="problem-grid">
+						<div class="problem-card">
+							<div class="card-index">Power access</div>
+							<h3>Clean power is becoming a constraint on expansion.</h3>
+							<p>AI parks and data centers need credible clean energy and carbon plans to secure capacity, approvals, and growth.</p>
+						</div>
+						<div class="problem-card">
+							<div class="card-index">Customer disclosure</div>
+							<h3>AI emissions must be allocated beyond the facility.</h3>
+							<p>Cloud, model, and enterprise customers need workload-level allocation for procurement, Scope 3, and product reporting.</p>
+						</div>
+						<div class="problem-card">
+							<div class="card-index">Proof and trust</div>
+							<h3>Green claims need evidence before they can be accepted.</h3>
+							<p>Renewable coverage, carbon intensity, and hardware emissions need records that buyers and verifiers can trust.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="platform" class="platform-section">
+				<div class="container platform-grid">
+					<div class="platform-copy">
+						<h2>A platform for compute carbon attribution, ratings, and records.</h2>
+						<p>
+							Carnet is built for the intersection of AI infrastructure, energy data, carbon methodology,
+							and green asset recognition.
+						</p>
+						<div class="platform-list">
+							<div class="platform-item">
+								<span>1</span>
+								<div><b>Workload attribution</b><small>Allocate power, carbon, and renewable attributes to workload, API, token, customer, and region.</small></div>
+							</div>
+							<div class="platform-item">
+								<span>2</span>
+								<div><b>Green compute ratings</b><small>Convert raw energy and carbon inputs into understandable, auditable compute ratings.</small></div>
+							</div>
+							<div class="platform-item">
+								<span>3</span>
+								<div><b>Evidence workflow</b><small>Organize meter data, procurement records, verifier review, and methodology versions in one evidence room.</small></div>
+							</div>
+						</div>
+					</div>
+					<div class="system-card">
+						<div class="system-title">
+							<div class="label">Carnet platform</div>
+							<h3>One chain of custody from compute activity to trusted green attribute records.</h3>
+						</div>
+						<div class="pipeline">
+							<div class="pipe-step"><span>01</span><b>Activity</b><small>Workloads, APIs, tokens, clusters, and customers.</small></div>
+							<div class="pipe-step"><span>02</span><b>Power</b><small>Grid signal, meter data, and renewable matching.</small></div>
+							<div class="pipe-step"><span>03</span><b>Carbon</b><small>Operational emissions and hardware embodied carbon.</small></div>
+							<div class="pipe-step"><span>04</span><b>Rating</b><small>Auditable green compute scores and claims.</small></div>
+							<div class="pipe-step"><span>05</span><b>Record</b><small>Registered evidence with verifier and anti-duplication controls.</small></div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="use-cases">
+				<div class="container">
+					<div class="section-head">
+						<h2>Built for the organizations that have to prove green compute.</h2>
+						<p>Each customer enters from a different pressure point, but the underlying need is the same: a trusted record of compute attributes.</p>
+					</div>
+					<div class="use-grid">
+						<div class="use-card">
+							<div class="card-index">AI parks</div>
+							<h3>Plan AI capacity around clean power and carbon constraints.</h3>
+							<p>Support approvals, allocation decisions, and local energy planning with transparent compute carbon accounting.</p>
+						</div>
+						<div class="use-card">
+							<div class="card-index">Data centers</div>
+							<h3>Allocate clean power and emissions across customers.</h3>
+							<p>Move from facility-level reporting to customer, workload, and product-level allocation with evidence.</p>
+						</div>
+						<div class="use-card">
+							<div class="card-index">AI buyers</div>
+							<h3>Procure AI compute with verified green attributes.</h3>
+							<p>Compare compute options, document claims, and report AI-related emissions with a defensible basis.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="methodology" class="method-section">
+				<div class="container">
+					<div class="section-head">
+						<h2>Audit-grade methodology for the AI infrastructure stack.</h2>
+						<p>Carnet combines energy data, carbon factor intelligence, hardware-aware allocation, and third-party evidence workflows.</p>
+					</div>
+					<div class="method-grid">
+						<div class="method-card">
+							<div class="card-index">Grid intelligence</div>
+							<h3>Historical, real-time, and forecast carbon intensity.</h3>
+							<p>Map compute regions to grid carbon signals and renewable matching rules so claims reflect where and when power is consumed.</p>
+						</div>
+						<div class="method-card">
+							<div class="card-index">Workload allocation</div>
+							<h3>From facility totals to API, token, and customer records.</h3>
+							<p>Attribute energy and emissions with a clear allocation basis that can be reviewed, versioned, and explained.</p>
+						</div>
+						<div class="method-card">
+							<div class="card-index">Hardware carbon</div>
+							<h3>Operational carbon is only one part of compute impact.</h3>
+							<p>Incorporate servers, GPUs, memory, storage, cooling, and semiconductor lifecycle emissions into compute records.</p>
+						</div>
+						<div class="method-card">
+							<div class="card-index">Verification</div>
+							<h3>Evidence rooms for claims that need to be accepted.</h3>
+							<p>Connect procurement records, meter data, methodology versions, and verifier review into one auditable workflow.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="registry" class="registry-section">
+				<div class="container registry-grid">
+					<div>
+						<div class="eyebrow"><i></i> Registry-ready infrastructure</div>
+						<h2>Make green compute records recognizable, traceable, and ready for market use.</h2>
+						<p>
+							Carnet does not need to overclaim what markets will become. It builds the record layer first:
+							evidence, ratings, ownership, and anti-double-counting controls for green compute attributes.
+						</p>
+					</div>
+					<div class="registry-panel">
+						<div class="registry-row"><b>CN-9284</b><span>Asia compute zone · API inference</span><span>Verified</span></div>
+						<div class="registry-row"><b>EU-4112</b><span>GPU training cluster · renewable matched</span><span>Review</span></div>
+						<div class="registry-row"><b>US-3079</b><span>Enterprise AI workload · customer allocated</span><span>Ready</span></div>
+						<div class="registry-row"><b>SG-6610</b><span>Hardware-aware record · embodied carbon included</span><span>Verified</span></div>
+					</div>
+				</div>
+			</section>
+
+			<section class="company-section">
+				<div class="container company-grid">
+					<div class="company-card">
+						<h3>Built between AI infrastructure and energy markets.</h3>
+						<p>
+							Energy platforms understand clean power. AI companies understand compute. Carnet connects the two with carbon methodology,
+							data systems, and evidence workflows designed for green AI infrastructure.
+						</p>
+					</div>
+					<div class="company-card">
+						<h3>Designed for adoption before regulation catches up.</h3>
+						<p>
+							Workload-level compute carbon accounting helps governments, operators, and buyers make decisions today while creating the
+							records needed for future disclosure, procurement, and market recognition.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section id="contact" class="cta">
+				<div class="container">
+					<div class="cta-card">
+						<div>
+							<h2>Make AI compute accountable before it becomes constrained.</h2>
+							<p>Use Carnet to measure, rate, optimize, and register green compute attributes with evidence that customers and verifiers can trust.</p>
+						</div>
+						<form class="demo-form" id="demo-form">
+							<div class="form-grid">
+								<div class="field">
+									<label for="name">Name</label>
+									<input id="name" name="name" autocomplete="name" placeholder="Your name" required />
+								</div>
+								<div class="field">
+									<label for="email">Work email</label>
+									<input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required />
+								</div>
+								<div class="field">
+									<label for="company">Company</label>
+									<input id="company" name="company" autocomplete="organization" placeholder="Organization" required />
+								</div>
+								<div class="field">
+									<label for="role">Role</label>
+									<select id="role" name="role" required>
+										<option value="">Select role</option>
+										<option>AI park / government</option>
+										<option>Data center operator</option>
+										<option>Cloud or AI platform</option>
+										<option>Enterprise AI buyer</option>
+										<option>Verifier / finance partner</option>
+										<option>Other</option>
+									</select>
+								</div>
+								<div class="field full">
+									<label for="message">What would you like to evaluate?</label>
+									<textarea id="message" name="message" placeholder="Example: workload-level carbon attribution, green compute rating, evidence workflow, or registry pilot."></textarea>
+								</div>
+							</div>
+							<div class="form-actions">
+								<button class="submit-btn" type="submit">Submit demo request</button>
+								<p class="form-note">Static preview: submission opens a pre-filled email to Carnet.</p>
+							</div>
+							<div class="form-status" id="form-status" aria-live="polite"></div>
+						</form>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<div class="container footer-row">
+				<img src="assets/carnet-logo-from-board.png" alt="Carnet" />
+				<div>carnet.earth · Green AI compute infrastructure</div>
+			</div>
+		</footer>
+	</div>
+	<script>
+		const form = document.getElementById('demo-form');
+		const status = document.getElementById('form-status');
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+
+			if (!form.reportValidity()) {
+				return;
+			}
+
+			const data = new FormData(form);
+			const subject = 'Carnet demo request';
+			const body = [
+				'New Carnet demo request',
+				'',
+				`Name: ${data.get('name')}`,
+				`Email: ${data.get('email')}`,
+				`Company: ${data.get('company')}`,
+				`Role: ${data.get('role')}`,
+				'',
+				'Request:',
+				data.get('message') || 'Not provided',
+			].join('\n');
+
+			status.textContent = 'Opening your email client with the demo request.';
+			window.location.href = `mailto:hello@carnet.earth?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+		});
+	</script>
+</body>
+</html>
